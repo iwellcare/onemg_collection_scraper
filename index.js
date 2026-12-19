@@ -1,13 +1,14 @@
 /**
  * 1mg medicine collector.
  *
- * Reads every product URL from ./sitemaps (sitemap_drugs_N.xml + sitemap_otc_N.xml, Hindi variants excluded),
+ * Reads every product URL from a sitemaps folder (sitemap_drugs_N.xml + sitemap_otc_N.xml, Hindi variants excluded),
  * fetches each page, reads `window.__INITIAL_STATE__` (same approach as pharma-scraper's tata1mg adapter) and
  * upserts one document per URL into MongoDB.
  *
- * Usage: copy .env.example to .env and fill it in, then `node index.js` (or `npm start`).
- *        `node index.js --test` scrapes only the first 2 medicines of the first sitemap into test-output.json
- *        (MongoDB is not used).
+ * Usage: copy .env.example to .env and fill it in, then `node index.js <sitemaps-folder>` (or `npm start -- <folder>`).
+ *        Without a folder argument it asks for one.
+ *        `node index.js <sitemaps-folder> --test` scrapes only the first 2 medicines of the first sitemap into
+ *        test-output.json (MongoDB is not used).
  *
  * What is kept: every /drugs/ page, plus /otc/ pages whose 1mg top-level category is in OTC_CATEGORIES.
  * The category is only known after fetching the page, so other OTC pages are fetched once, then recorded in
@@ -18,6 +19,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const readline = require("node:readline/promises");
 const { MongoClient } = require("mongodb");
 
 /* ------------------------------ config ------------------------------ */
@@ -43,7 +45,7 @@ const REFRESH = env("REFRESH", "false") === "true";
 const TEST_COUNT = Number(env("TEST_COUNT", "2"));
 const TEST_OUTPUT = path.join(__dirname, "test-output.json");
 
-const SITEMAP_DIR = path.join(__dirname, "sitemaps");
+let SITEMAP_DIR; // set at startup from the first argument, or asked for
 const BATCH_SIZE = 100;
 const MAX_RETRIES = 3;
 
@@ -383,7 +385,29 @@ async function main() {
   console.log(`Done. saved=${stats.ok} skipped=${stats.skipped} failed=${stats.failed} gone=${stats.gone} in ${((Date.now() - startedAt) / 60000).toFixed(1)} min`);
 }
 
-(process.argv.includes("--test") ? runTest() : main()).catch((err) => {
+/** Sitemaps folder from the first non-flag argument; asks for it when none is given. */
+async function resolveSitemapDir() {
+  let dir = process.argv.slice(2).find((arg) => !arg.startsWith("--"));
+  if (!dir) {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    dir = (await rl.question("Sitemaps folder name (Enter for \"sitemaps\"): ")).trim() || "sitemaps";
+    rl.close();
+  }
+  const resolved = path.resolve(dir);
+  if (!fs.existsSync(resolved) || !fs.statSync(resolved).isDirectory()) {
+    console.error(`Sitemaps folder not found: ${resolved}`);
+    process.exit(1);
+  }
+  return resolved;
+}
+
+async function start() {
+  SITEMAP_DIR = await resolveSitemapDir();
+  console.log(`Sitemaps folder: ${SITEMAP_DIR}`);
+  await (process.argv.includes("--test") ? runTest() : main());
+}
+
+start().catch((err) => {
   console.error(err);
   process.exit(1);
 });

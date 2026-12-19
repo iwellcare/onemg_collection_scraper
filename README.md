@@ -48,10 +48,28 @@ The scraper only reads these files:
 | `sitemap_otc_N.xml` | Over-the-counter products (`/otc/…`) | Yes, filtered to medicines (see [OTC filtering](#otc-filtering)) |
 | `sitemap_hi_*`, `sitemap_generics_*`, `sitemap_ayurveda_*`, others | Hindi duplicates, salt pages, articles | No |
 
+### Choosing the sitemaps folder
+
+`index.js` takes the sitemaps folder as its first argument. The path is relative to where you run the command, or absolute.
+
+```bash
+node index.js sitemaps
+node index.js D:/data/my-sitemaps
+npm start -- sitemaps            # with npm, pass arguments after --
+```
+
+If you don't pass a folder, the scraper asks for one:
+
+```
+Sitemaps folder name (Enter for "sitemaps"):
+```
+
+If the folder doesn't exist, the scraper stops with an error.
+
 ### 2. Try it without MongoDB
 
 ```bash
-npm test                    # same as: node index.js --test
+node index.js sitemaps --test    # or: npm test -- sitemaps
 ```
 
 This scrapes the first 2 medicines of the first sitemap and writes them to `test-output.json`. MongoDB is not used. Use it to check that pages are still parsed correctly before a long run.
@@ -59,7 +77,7 @@ This scrapes the first 2 medicines of the first sitemap and writes them to `test
 ### 3. Run the scraper
 
 ```bash
-npm start                   # same as: node index.js
+node index.js sitemaps           # or: npm start -- sitemaps
 ```
 
 The scraper prints a progress line every 15 seconds:
@@ -78,7 +96,7 @@ The scraper prints a progress line every 15 seconds:
 **Stopping and resuming:**
 - Press **Ctrl+C** to stop. Requests already in progress finish and are saved first.
 - Press Ctrl+C a second time to force-quit.
-- When you run `npm start` again, the scraper skips pages it already saved or skipped and carries on with the rest. Failed pages are tried again.
+- When you run the scraper again, the scraper skips pages it already saved or skipped and carries on with the rest. Failed pages are tried again.
 
 **How long it takes:** there are roughly 680k product URLs. At the defaults (`CONCURRENCY=4`, `DELAY_MS=250`) a full run takes about 2 days. Raising `CONCURRENCY` makes it faster but makes the site more likely to rate-limit or block you. Increase it in small steps and watch the `failed` count.
 
@@ -87,8 +105,8 @@ The scraper prints a progress line every 15 seconds:
 Variables set in the shell take priority over `.env`:
 
 ```bash
-LIMIT=50 TYPES=drugs npm start                  # bash
-$env:LIMIT=50; $env:TYPES="drugs"; npm start    # PowerShell
+LIMIT=50 TYPES=drugs node index.js sitemaps                  # bash
+$env:LIMIT=50; $env:TYPES="drugs"; node index.js sitemaps    # PowerShell
 ```
 
 ---
@@ -192,7 +210,7 @@ db.skipped_otc.aggregate([{ $group: { _id: "$categoryL1", n: { $sum: 1 } } }])
 
 - **Prices are not for your PIN code.** MRP and selling price are what the page shows by default. Selling prices can depend on location and change often, so the page's default delivery PIN is not your PIN.
 - **Throttling:** requests that get rate-limited (HTTP 429/403) or hit server errors (5xx) are retried up to 3 times with increasing waits. If `failed` keeps rising, lower `CONCURRENCY` or raise `DELAY_MS`.
-- **Parsing:** product data is read from the JSON state embedded in each page (`window.__INITIAL_STATE__`). If the site changes its page structure, run `npm test` and check `test-output.json`.
+- **Parsing:** product data is read from the JSON state embedded in each page (`window.__INITIAL_STATE__`). If the site changes its page structure, run `node index.js sitemaps --test` and check `test-output.json`.
 - **Responsible use:** keep the request rate polite. Respect the site's robots.txt and terms of use, and how you may use the collected data.
 
 ## Project structure
@@ -200,7 +218,7 @@ db.skipped_otc.aggregate([{ $group: { _id: "$categoryL1", n: { $sum: 1 } } }])
 ```
 .
 ├── download-sitemaps.js   # step 1: download sitemaps into ./sitemaps
-├── index.js               # step 2: scrape product pages into MongoDB (--test → test-output.json)
+├── index.js               # step 2: node index.js <sitemaps-folder> [--test]
 ├── sitemaps/              # downloaded sitemap XML files
 ├── .env.example           # configuration template (copy to .env)
 └── package.json
