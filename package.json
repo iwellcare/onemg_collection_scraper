@@ -4,13 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node index.js --test",
     "download:sitemaps": "node ./download-sitemaps.js",
     "start": "node index.js"
   },
   "keywords": [],
   "type": "commonjs",
   "dependencies": {
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.1",
+    "mongodb": "^7.10.1"
   }
 }

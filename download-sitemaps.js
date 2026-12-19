@@ -2,7 +2,10 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const { XMLParser } = require("fast-xml-parser");
 
-const sitemapUrl = "https://www.1mg.com/sitemap.xml";
+const envFile = path.join(__dirname, ".env");
+if (require("node:fs").existsSync(envFile)) process.loadEnvFile(envFile);
+
+const sitemapUrl = process.env.SITEMAP_URL?.trim() || "https://www.1mg.com/sitemap.xml";
 const outputDir = "./sitemaps";
 
 const parser = new XMLParser();
