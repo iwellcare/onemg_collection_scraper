@@ -5,8 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "download:sitemaps": "node ./download-sitemaps.js",
     "start": "node index.js"
   },
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1"
+  }
 }
