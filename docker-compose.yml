@@ -4,11 +4,12 @@ services:
     container_name: onemg-mongo
     restart: unless-stopped
     ports:
-      - "127.0.0.1:27019:27017"
+      - "0.0.0.0:27019:27017"
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 5s
       retries: 5

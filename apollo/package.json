@@ -1,0 +1,17 @@
+{
+  "name": "onemg_collection_scrapper",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js --test",
+    "download:sitemaps": "node ./download-sitemaps.js",
+    "start": "node index.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "mongodb": "^7.10.1"
+  }
+}

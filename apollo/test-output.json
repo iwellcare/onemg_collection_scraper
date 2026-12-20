@@ -1,0 +1,725 @@
+[
+  {
+    "_id": "https://www.apollopharmacy.in/medicine/ozomet-g-2mg-tablet",
+    "url": "https://www.apollopharmacy.in/medicine/ozomet-g-2mg-tablet",
+    "lastmod": "2026-12-19T01:30:06Z",
+    "scrapedAt": "2026-12-20T11:43:17.596Z",
+    "type": "drug",
+    "skuId": 26218,
+    "name": "Ozomet G2 Tablet 10's",
+    "slug": "/medicine/ozomet-g-2mg-tablet",
+    "manufacturer": {
+      "name": "Ozone Pharmaceuticals Ltd",
+      "address": null
+    },
+    "marketer": {
+      "name": "Ozone Pharmaceuticals Ltd",
+      "address": "Ozone House, Block A-3, 1 LSC, Janak Puri, New Delhi – 110058"
+    },
+    "importer": null,
+    "composition": "GLIMEPIRIDE+METFORMIN",
+    "genericUrl": "https://www.apollopharmacy.in/salt/GLIMEPIRIDE+METFORMIN",
+    "packSize": "10 Tablet",
+    "packForm": "Strip",
+    "mrp": 33,
+    "sellingPrice": 33,
+    "discount": null,
+    "inStock": true,
+    "availability": "in_stock",
+    "rxOtc": "rx",
+    "prescriptionRequired": true,
+    "category": [
+      "DIABETICS",
+      "ORAL ANTIDIABETIC",
+      "HYPERGLYCEMIA"
+    ],
+    "therapeuticClass": "Diabetics",
+    "storage": "Store in a cool and dry place away from sunlight",
+    "images": [
+      "https://images.apollo247.in/pub/media/catalog/product/t/a/tablet.jpg"
+    ],
+    "facts": [
+      {
+        "label": "Contains",
+        "value": "GLIMEPIRIDE+METFORMIN"
+      },
+      {
+        "label": "Manufacturer",
+        "value": "Ozone Pharmaceuticals Ltd"
+      },
+      {
+        "label": "Storage",
+        "value": "Store in a cool and dry place away from sunlight"
+      },
+      {
+        "label": "Habit forming",
+        "value": "No"
+      },
+      {
+        "label": "Therapeutic Class",
+        "value": "Diabetics"
+      },
+      {
+        "label": "Schedule",
+        "value": "G"
+      },
+      {
+        "label": "Country of Origin",
+        "value": "INDIA"
+      }
+    ],
+    "sections": [
+      {
+        "key": "productIntroduction",
+        "title": "Product introduction",
+        "text": "OZOMET G 2MG TABLET is used to treat type 2 diabetes. It helps manage blood glucose levels in patients with diabetes and prevents diabetes-related complications like kidney damage, eye problems, and nerve issues."
+      },
+      {
+        "key": "productUses",
+        "title": "Uses",
+        "text": "OZOMET G 2MG TABLET is used to treat Type 2 diabetes mellitus. The detailed uses of OZOMET G 2MG TABLET are as follows:\n• Type 2 Diabetes Mellitus: OZOMET G 2MG TABLET helps lower high blood sugar levels in adults whose diabetes cannot be controlled by diet, exercise, and single-medicine therapy alone.\n• Prevention of Diabetes Complications: By maintaining stable blood sugar levels, this medicine helps reduce the risk of serious long-term issues like kidney damage, nerve problems, blindness, and loss of limbs."
+      },
+      {
+        "key": "sideEffect",
+        "title": "Side effects",
+        "text": "Common Side Effects (Usually mild):\n• Nausea or upset stomach\n• Diarrhoea or loose stools\n• A metallic taste in your mouth\n• Headache or mild dizziness\nSerious Side Effects (Consult a doctor right away):\n• Signs of low blood sugar (hypoglycaemia), such as sudden sweating, shaking, rapid heartbeat, confusion, or extreme hunger\n• Signs of a rare but serious acid buildup in the blood (lactic acidosis), including unusual muscle pain, trouble breathing, deep rapid breathing, severe sleepiness, or stomach pain with vomiting\n• Yellowing of the eyes or skin (signs of liver damage)\n• Severe allergic reactions, such as skin rash, itching, swelling of the face, lips, or throat, and difficulty breathing"
+      },
+      {
+        "key": "howToUse",
+        "title": "How to use",
+        "text": "• OZOMET G 2MG TABLET can be taken with meals or as prescribed by the doctor.\n• Follow your doctor's instructions on the dosage and timing of this medication to ensure safety.\n• Swallow OZOMET G 2MG TABLET as a whole with a glass of water.\n• Do not chew, crush or break it."
+      },
+      {
+        "key": "missedDose",
+        "title": "Missed dose",
+        "text": "If you miss a dose, take it with your next meal if it is close to your scheduled time. However, if it is almost time for your next regular dose, skip the missed dose and resume your normal schedule. Do not take two doses at the same time to make up for a missed one, as this can cause your blood sugar to drop dangerously low."
+      },
+      {
+        "key": "safetyAdvice",
+        "title": "Safety advice",
+        "items": [
+          {
+            "label": "Alcohol",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          },
+          {
+            "label": "Pregnancy",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          },
+          {
+            "label": "Breast feeding",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          },
+          {
+            "label": "Driving",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Kidney",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Liver",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Heart",
+            "status": "Caution",
+            "text": "OZOMET G 2MG TABLET should be taken with caution in patients with heart problems. Please inform your doctor if you have any pre-existing heart problems before using OZOMET G 2MG TABLET."
+          },
+          {
+            "label": "Geriatrics",
+            "status": "Caution",
+            "text": "OZOMET G 2MG TABLET should be given with caution in elderly patients due to an increased risk of side effects. If you have any concerns about the usage of OZOMET G 2MG TABLET in geriatrics, please consult your doctor."
+          },
+          {
+            "label": "Children (<12 yrs)",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          }
+        ]
+      },
+      {
+        "key": "interactionWithDrugs",
+        "title": "Drug-Drug Interactions",
+        "items": [
+          {
+            "drug": "Iomeprol",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Iomeprol with Metformin can increase the risk of lactic acidosis (a medical condition characterized by a build-up of lactate in the body).\nHow to manage the interaction:\nTaking Metformin with Iomeprol is not recommended, consult a doctor before taking it. Do not stop using any medications without talking to a doctor."
+          },
+          {
+            "drug": "Gatifloxacin",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nTaking Glimepiride with Gatifloxacin may cause both low blood glucose and high blood glucose have been reported.\nHow to manage the interaction:\nGatifloxacin is not recommended for patients with diabetes, however, it can be taken if advised by a doctor. Consult the prescriber if you experience symptoms such as nervousness, confusion, headache, dizziness, drowsiness, tremors, nausea, hunger, weakness, perspiration, palpitation, rapid heartbeat, increased urination, increased thirst, and increased hunger. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Iodixanol",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Iodixanol with Metformin can increase the risk of lactic acidosis (a medical condition characterized by a build-up of lactate in the body).\nHow to manage the interaction:\nTaking Metformin with Iodixanol is not recommended, consult a doctor before taking it. Do not stop using any medications without talking to a doctor."
+          },
+          {
+            "drug": "Iopromide",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Iopromide with Metformin can increase the risk of lactic acidosis (a medical condition characterized by a build-up of lactate in the body).\nHow to manage the interaction:\nTaking Iopromide with Metformin is not recommended, consult a doctor before taking it. Do not stop using any medications without talking to a doctor."
+          },
+          {
+            "drug": "Metrizamide",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Metformin and Metrizamide together can cause the risk of lactic acidosis (when the body produces too much lactic acid ).\nHow to manage the interaction:\nTaking Metformin with Metrizamide is generally avoided as it can result in an interaction, it can be taken if a doctor has advised it. However, if you experience headaches, nausea, vomiting, diarrhea, muscle cramps or pain, body weakness, extreme fatigue, and visual disturbances, contact a doctor immediately. Do not discontinue any medications without consulting a doctor."
+          },
+          {
+            "drug": "Iodamide",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Metformin and Iodamide can increase the risk of lactic acidosis (when the body produces too much lactic acid).\nHow to manage the interaction:\nTaking Metformin with Iodamide is generally avoided as it can result in an interaction, consult a doctor before taking it. Do not stop using any medications without talking to a doctor."
+          },
+          {
+            "drug": "Iopamidol",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Iopamidol with Metformin can increase the risk of lactic acidosis (a medical condition characterized by a build-up of lactate in the body).\nHow to manage the interaction:\nTaking Metformin with Iopamidol is not recommended, consult a doctor before taking it. Do not stop using any medications without talking to a doctor."
+          },
+          {
+            "drug": "Trovafloxacin",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nWhen Glimepiride is taken with Trovafloxacin, it can affect blood glucose levels either hypoglycemia or hyperglycemia.\nHow to manage the interaction:\nTaking Glimepiride with Trovafloxacin together can result in an interaction, but it can be taken if a doctor has advised it. Contact a doctor if you experience headache, dizziness, drowsiness, nervousness, confusion, tremor, nausea, hunger, weakness, perspiration, palpitation, and rapid heartbeat, increased thirst, increased hunger, and increased urination. Do not stop using any medications without a doctor's advice."
+          },
+          {
+            "drug": "Fluconazole",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Fluconazole may increase the blood levels and effects of Glimepiride may cause low blood glucose.\nHow to manage the interaction:\nAlthough there is a possible interaction, glimepiride can be taken with fluconazole if prescribed by the doctor. Consult the prescriber if you experience symptoms of low blood sugar like headache, dizziness, drowsiness, nervousness, confusion, tremor, nausea, hunger, weakness, perspiration, palpitation, and rapid heartbeat. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Voriconazole",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozomet G2 Tablet:\nCo-administration of Glimepiride with Voriconazole may increase the blood levels and effects of Glimepiride.\nHow to manage the interaction:\nAlthough there is a possible interaction, glimepiride can be taken with voriconazole if prescribed by the doctor. Consult a prescriber if you experience headache, dizziness, drowsiness, nervousness, confusion, tremors, nausea, hunger, weakness, perspiration, palpitation, and rapid heartbeat. Do not discontinue the medications without consulting a doctor."
+          }
+        ]
+      },
+      {
+        "key": "drugFoodInteraction",
+        "title": "Drug-Food Interactions",
+        "text": "Drug-Food Interaction Summary:\n• Alcohol: Interacts dangerously by increasing the risk of extremely low blood sugar and a serious buildup of lactic acid in the blood."
+      },
+      {
+        "key": "drugDiseaseInteraction",
+        "title": "Drug-Diseases Interactions",
+        "text": "Drug-Disease Interaction Summary:\n• Severe kidney or liver disease: Can lead to a dangerous accumulation of the medicine in your body, increasing the risk of severe side effects. Do not take this medicine if you have these conditions.\n• Severe infections or dehydration: Can increase stress on your kidneys and raise the risk of acid buildup in your blood."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the use of OZOMET G 2MG TABLET?",
+        "answer": "OZOMET G 2MG TABLET is indicated in the treatment of type 2 diabetes mellitus."
+      },
+      {
+        "question": "How does OZOMET G 2MG TABLET work?",
+        "answer": "OZOMET G 2MG TABLET works by decreasing the amount of glucose absorbed from the food and the amount of glucose made by the liver. It helps the pancreas to produce insulin and helps the body use insulin efficiently."
+      },
+      {
+        "question": "What is the difference between type1 diabetes and type 2 diabetes?",
+        "answer": "In type 1 diabetes, the body does not produce insulin as the islet cells (insulin-producing cells) in the pancreas are destroyed completely. In type 2 diabetes, though islet cells are working, the body doesn't respond to insulin as the body becomes resistant to it."
+      },
+      {
+        "question": "Can I stop taking OZOMET G 2MG TABLET on my own?",
+        "answer": "You are not recommended to stop taking OZOMET G 2MG TABLET on your own as discontinuing OZOMET G 2MG TABLET suddenly may cause recurring symptoms or worsen the condition. However, if you experience any difficulty while taking OZOMET G 2MG TABLET, please consult your doctor so that alternative medicine may be prescribed."
+      },
+      {
+        "question": "What diet should I follow?",
+        "answer": "Include a diet rich in fruits, vegetables and whole grains like brown rice, whole wheat, oats, barley, and quinoa. Non-fat or low-fat dairy and proteins like chicken, lean meats, nuts, beans, tofu, lentils, eggs, fish, and turkey can also be included."
+      },
+      {
+        "question": "What are the recommended storage conditions for OZOMET G 2MG TABLET?",
+        "answer": "Store OZOMET G 2MG TABLET at room temperature, in a dry place. Keep out of sight and reach of children."
+      },
+      {
+        "question": "Can the use of OZOMET G 2MG TABLET cause lactic acidosis?",
+        "answer": "OZOMET G 2MG TABLET may cause lactic acidosis (builds up of lactic acid in the blood). Consult the doctor if you notice symptoms of lactic acidosis like abdominal pain, vomiting, muscle cramps, difficulty breathing, reduced body temperature and heartbeat, and severe tiredness."
+      },
+      {
+        "question": "What are the possible side effects of OZOMET G 2MG TABLET?",
+        "answer": "Side effects of OZOMET G 2MG TABLET are stomach pain, nausea, diarrhoea, vomiting, headache or metallic taste. Most of these side effects may not require medical attention and gradually resolve over time. However, if the side effects persist or worsen, please consult your doctor."
+      },
+      {
+        "question": "Can the use of OZOMET G 2MG TABLET lead to Vitamin B12 deficiency?",
+        "answer": "Long-term use of OZOMET G 2MG TABLET may lead to vitamin B12 deficiency. Regular monitoring of vitamin B12 levels is recommended."
+      },
+      {
+        "question": "How should I take OZOMET G 2MG TABLET?",
+        "answer": "OZOMET G 2MG TABLET should be swallowed as a whole with water; do not crush, break or chew it."
+      },
+      {
+        "question": "What precautions should I take while using OZOMET G 2MG TABLET?",
+        "answer": "Regularly monitor blood glucose levels. Have your meals regularly and never miss a meal. Always carry a source of sugar and consume it if you experience low blood sugar. If you are due to undergo any tests or surgery, inform the doctor that you are taking OZOMET G 2MG TABLET. Avoid drinking alcohol."
+      },
+      {
+        "question": "Can I take other medicines while using OZOMET G 2MG TABLET?",
+        "answer": "Other medicines should be taken with OZOMET G 2MG TABLET only if prescribed by the doctor. To prevent any interactions it is advised to consult the doctor before taking other medicines during treatment with OZOMET G 2MG TABLET."
+      },
+      {
+        "question": "Can I drink alcohol while taking OZOMET G 2MG TABLET?",
+        "answer": "It is highly recommended to avoid or strictly limit alcohol while taking OZOMET G 2MG TABLET. Alcohol can cause your blood sugar to drop dangerously low and increase the risk of a rare but serious condition called lactic acidosis, which is an acid buildup in your blood. Talk to your doctor about safe alcohol limits for you."
+      },
+      {
+        "question": "What should I do if my blood sugar drops too low while taking OZOMET G 2MG TABLET?",
+        "answer": "If you experience signs of low blood sugar, such as shaking, sweating, or dizziness, immediately consume 15 to 20 grams of fast-acting sugar (like half a cup of fruit juice or 3 to 4 glucose tablets). Check your blood sugar again after 15 minutes. If symptoms persist or if you feel confused, seek immediate medical help. Talk to your doctor about how to manage these episodes."
+      },
+      {
+        "question": "Can OZOMET G 2MG TABLET cause weight loss?",
+        "answer": "Some patients may experience mild weight loss or a stable weight while taking this medication, primarily due to how one of the active ingredients affects insulin use and appetite. However, OZOMET G 2MG TABLET is not a weight-loss drug and should only be used to manage blood sugar. Talk to your doctor for advice on managing your weight."
+      },
+      {
+        "question": "Can I take OZOMET G 2MG TABLET if I am pregnant or breastfeeding?",
+        "answer": "OZOMET G 2MG TABLET is generally not recommended during pregnancy or breastfeeding, as alternative treatments are usually preferred to manage blood sugar during these times. If you are planning a pregnancy or become pregnant while taking this medicine, contact your healthcare provider immediately. Talk to your doctor to discuss safer alternatives."
+      },
+      {
+        "question": "Can OZOMET G 2MG TABLET cause kidney damage?",
+        "answer": "OZOMET G 2MG TABLET does not typically cause kidney damage, but your kidneys are responsible for clearing this medicine from your body. If your kidney function declines, the medicine can build up and cause serious side effects. Your doctor will perform routine blood tests to check your kidney health. Talk to your doctor if you have concerns about your kidneys."
+      },
+      {
+        "question": "What should I do if I need to have a medical scan with contrast dye while taking OZOMET G 2MG TABLET?",
+        "answer": "You must temporarily stop taking OZOMET G 2MG TABLET before or at the time of any imaging test that uses iodinated contrast dye, as the dye can temporarily affect your kidney function and increase the risk of a serious blood acid buildup. You can usually restart the medicine 48 hours after the procedure once your kidney function is checked. Talk to your doctor for specific instructions."
+      }
+    ],
+    "substitutes": [
+      {
+        "name": "Glimison-M2 Tablet 15's",
+        "manufacturer": "Unison Pharmaceuticals Pvt Ltd"
+      },
+      {
+        "name": "Auglimy M2 Tablet 10's",
+        "manufacturer": "Auspharma Pvt Ltd"
+      },
+      {
+        "name": "Exermet GM 502 Tablet 15's",
+        "manufacturer": "Cipla Ltd"
+      },
+      {
+        "name": "Glimp-M 2 Tablet 10's",
+        "manufacturer": "Zydus Healthcare Ltd"
+      },
+      {
+        "name": "Glimestar M 2 Tablet 10's",
+        "manufacturer": "Mankind Pharma Pvt Ltd"
+      },
+      {
+        "name": "Glimestar-M2 Tablet 15's",
+        "manufacturer": "Mankind Pharma Pvt Ltd"
+      },
+      {
+        "name": "Glycomet-GP 2 Tablet 15's",
+        "manufacturer": "USV Pvt Ltd"
+      },
+      {
+        "name": "Geminor M 2 Tablet 15's",
+        "manufacturer": "Macleods Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Glimisave M 2 Tablet 15's",
+        "manufacturer": "Eris Life Sciences Ltd"
+      },
+      {
+        "name": "Gemer 2 Tablet 15's",
+        "manufacturer": "Sun Pharmaceutical Industries Ltd"
+      },
+      {
+        "name": "Azulix 2 MF Tablet 15's",
+        "manufacturer": "Torrent Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Diapride M 2 Tablet 15's",
+        "manufacturer": "Micro Labs Ltd"
+      },
+      {
+        "name": "Zoryl M 2 Tablet 20's",
+        "manufacturer": "Intas Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Amaryl M 2 mg Tablets 20's",
+        "manufacturer": "Sanofi India Ltd"
+      },
+      {
+        "name": "Gluconorm G 2 Tablet 15's",
+        "manufacturer": "Lupin Ltd"
+      }
+    ],
+    "breadcrumbs": [
+      "DIABETICS",
+      "ORAL ANTIDIABETIC",
+      "HYPERGLYCEMIA"
+    ],
+    "error": null,
+    "httpStatus": 200
+  },
+  {
+    "_id": "https://www.apollopharmacy.in/medicine/ozotel-40mg-tablet",
+    "url": "https://www.apollopharmacy.in/medicine/ozotel-40mg-tablet",
+    "lastmod": "2026-12-19T01:30:06Z",
+    "scrapedAt": "2026-12-20T11:43:18.964Z",
+    "type": "drug",
+    "skuId": 26219,
+    "name": "Ozotel 40 mg Tablet 10's",
+    "slug": "/medicine/ozotel-40mg-tablet",
+    "manufacturer": {
+      "name": "Ozone Pharmaceuticals Ltd",
+      "address": null
+    },
+    "marketer": {
+      "name": "Ozone Pharmaceuticals Ltd",
+      "address": "Ozone House, Block A-3, 1 LSC, Janak Puri, New Delhi – 110058"
+    },
+    "importer": null,
+    "composition": "TELMISARTAN",
+    "genericUrl": "https://www.apollopharmacy.in/salt/TELMISARTAN",
+    "packSize": "10 Tablet",
+    "packForm": "Strip",
+    "mrp": 25.5,
+    "sellingPrice": 25.5,
+    "discount": null,
+    "inStock": true,
+    "availability": "in_stock",
+    "rxOtc": "rx",
+    "prescriptionRequired": true,
+    "category": [
+      "CARDIOLOGY",
+      "ANTI HYPERTENSIVES"
+    ],
+    "therapeuticClass": "Cardiology",
+    "storage": "Store in a cool and dry place away from sunlight",
+    "images": [
+      "https://images.apollo247.in/pub/media/catalog/product/t/a/tablet.jpg"
+    ],
+    "facts": [
+      {
+        "label": "Contains",
+        "value": "TELMISARTAN"
+      },
+      {
+        "label": "Manufacturer",
+        "value": "Ozone Pharmaceuticals Ltd"
+      },
+      {
+        "label": "Storage",
+        "value": "Store in a cool and dry place away from sunlight"
+      },
+      {
+        "label": "Habit forming",
+        "value": "No"
+      },
+      {
+        "label": "Therapeutic Class",
+        "value": "Cardiology"
+      },
+      {
+        "label": "Schedule",
+        "value": "H"
+      },
+      {
+        "label": "Country of Origin",
+        "value": "INDIA"
+      }
+    ],
+    "sections": [
+      {
+        "key": "productIntroduction",
+        "title": "Product introduction",
+        "text": "OZOTEL 40MG TABLET is used to treat hypertension (high blood pressure) and to reduce the risk of heart attack or stroke in adults. It contains Telmisartan, which widens and relaxes blood vessels. Thus, lowers high blood pressure. In some cases, you may experience side effects such as diarrhoea, sinus infection, and back pain. Before taking this medicine, you should tell your doctor if you are allergic to any of its components or if you are pregnant/breastfeeding, and about all the medications you are taking and pre-existing medical conditions."
+      },
+      {
+        "key": "productUses",
+        "title": "Uses",
+        "text": "OZOTEL 40MG TABLET is prescribed to help manage high blood pressure and reduce the risk of serious cardiovascular complications. Your doctor may recommend this medicine for the following uses:\n• High Blood Pressure (Hypertension): OZOTEL 40MG TABLET helps relax blood vessels, which lowers blood pressure and reduces the risk of long-term complications like heart disease or kidney failure.\n• Reduction of Cardiovascular Risk: For patients at high risk of heart problems, OZOTEL 40MG TABLET helps lower the chances of experiencing a life-threatening heart attack or stroke."
+      },
+      {
+        "key": "sideEffect",
+        "title": "Side effects",
+        "text": "Common Side Effects (Usually mild):\n• Dizziness or lightheadedness, especially when standing up quickly\n• Sinus pain, congestion, or a runny nose\n• Back pain or muscle aches\n• Mild diarrhoea or upset stomach\nSerious Side Effects (Call a doctor right away):\n• Swelling of the face, lips, tongue, or throat, which may cause difficulty breathing\n• Signs of high potassium in the blood, such as muscle weakness, numbness, or a slow, irregular heart rate\n• Severe dizziness, fainting, or feeling like you might pass out\n• A sudden decrease in how much urine you pass, which could indicate kidney issues"
+      },
+      {
+        "key": "howToUse",
+        "title": "How to use",
+        "text": "Follow these steps to take your medication safely:\n• Swallow the tablet whole with a full glass of water. Do not crush, chew, or break the tablet.\n• Take your dose at the same time every day to help maintain a steady level of the medicine in your body.\n• You can take this medicine with or without food.\n• Always follow your doctor's exact instructions regarding how to take this medication."
+      },
+      {
+        "key": "missedDose",
+        "title": "Missed dose",
+        "text": "If you miss a dose, take it as soon as you remember. However, if it is almost time for your next scheduled dose, skip the missed dose and resume your normal schedule. Do not take two doses at the same time to make up for a missed one."
+      },
+      {
+        "key": "safetyAdvice",
+        "title": "Safety advice",
+        "items": [
+          {
+            "label": "Alcohol",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          },
+          {
+            "label": "Pregnancy",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          },
+          {
+            "label": "Breast feeding",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Driving",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Kidney",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Liver",
+            "status": "Caution",
+            "text": "Caution"
+          },
+          {
+            "label": "Heart",
+            "status": "Caution",
+            "text": "OZOTEL 40MG TABLET is often prescribed to patients with heart problems to treat hypertension. However, it must be taken strictly under medical supervision, as it can affect liver and kidney function and may interact with other heart medications."
+          },
+          {
+            "label": "Geriatrics",
+            "status": "Caution",
+            "text": "OZOTEL 40MG TABLET should be taken with caution in geriatric patients. Please inform your doctor before using OZOTEL 40MG TABLET."
+          },
+          {
+            "label": "Children (<12 yrs)",
+            "status": "Unsafe",
+            "text": "Unsafe"
+          }
+        ]
+      },
+      {
+        "key": "interactionWithDrugs",
+        "title": "Drug-Drug Interactions",
+        "items": [
+          {
+            "drug": "Aliskiren",
+            "severity": "Critical",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCo-administration of Aliskiren with Ozotel 40 mg Tablet can increase the risk of hyperkalemia (high potassium levels in the blood).\nHow to manage the interaction:\nTaking Ozotel 40 mg Tablet with Aliskiren can possibly lead to an interaction, please consult a doctor before taking it. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Perindopril",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nTaking perindopril with Ozotel 40 mg Tablet may increase the risk of side effects such as low blood pressure, kidney function impairment, and high blood potassium.\nHow to manage the interaction:\nAlthough there is a possible interaction, Ozotel 40 mg Tablet can be taken with perindopril if prescribed by the doctor. Consult the prescriber if you experience symptoms of high potassium such as nausea, vomiting, weakness, confusion, tingling of the hands and feet, feelings of heaviness in the legs, a weak pulse, or a slow or irregular heartbeat. Maintain adequate fluid intake during treatment with these medications. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Ramipril",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nTaking ramipril with Ozotel 40 mg Tablet may increase the risk of side effects such as low blood pressure, kidney function impairment, and high blood potassium.\nHow to manage the interaction:\nAlthough there is a possible interaction, Ozotel 40 mg Tablet can be taken with ramipril if prescribed by the doctor. Consult the prescriber if you experience symptoms of high potassium such as nausea, vomiting, weakness, confusion, tingling of the hands and feet, feelings of heaviness in the legs, a weak pulse, or a slow or irregular heartbeat. Maintain adequate fluid intake during treatment with these medications. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Potassium acetate",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCo-administration of Potassium acetate can make Ozotel 40 mg Tablet more likely to cause high levels of potassium in the blood.\nHow to manage the interaction:\nAlthough taking Potassium acetate and Ozotel 40 mg Tablet together can evidently cause an interaction, it can be taken if your doctor has suggested it. Do not stop using any medications without a doctor's advice."
+          },
+          {
+            "drug": "Benazepril",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nTaking Ozotel 40 mg Tablet with benazepril may increase the risk of side effects such as low blood pressure, kidney function impairment, and high blood potassium.\nHow to manage the interaction:\nAlthough there is a possible interaction, Ozotel 40 mg Tablet can be taken with benazepril if prescribed by the doctor. Consult the prescriber if you experience symptoms of high potassium such as nausea, vomiting, weakness, confusion, tingling of the hands and feet, feelings of heaviness in the legs, a weak pulse, or a slow or irregular heartbeat. Maintain adequate fluid intake during treatment with these medications. Do not discontinue the medication without consulting a doctor."
+          },
+          {
+            "drug": "Eluxadoline",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCo-administration of Ozotel 40 mg Tablet increases levels of eluxadoline by increasing metabolism.\nHow to manage the interaction:\nTaking Ozotel 40 mg Tablet with Eluxadoline together can possibly result in an interaction, but it can be taken if your doctor has advised it. Do not discontinue any medications without consulting a doctor."
+          },
+          {
+            "drug": "Enalapril",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCoadministration of enalapril with Ozotel 40 mg Tablet may increase the risk of hyperkalemia (high potassium levels in the blood), hypotension, syncope (fainting), and renal failure due to additive or synergistic effects. If you are elderly, dehydrated, or have a history of renal or heart illness, your risk is enhanced.\nHow to manage the interaction:\nAlthough taking Enalapril together with Ozotel 40 mg Tablet may possibly result in an interaction, they can be taken together if prescribed by your doctor. However, contact your doctor immediately if you experience signs and symptoms of hyperkalemia, such as nausea, vomiting, confusion, numbness, tingling in hands and feet, and irregular heartbeat. It is advised to limit the intake of potassium-rich foods like tomatoes, bananas, papayas, mangoes, beans, and potassium-containing supplements. Do not discontinue any medication without consulting your doctor."
+          },
+          {
+            "drug": "Lithium",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCo-administration of Ozotel 40 mg Tablet may significantly increase the blood levels of lithium.\nHow to manage the interaction:\nAlthough there is a possible interaction, Ozotel 40 mg Tablet can be taken with lithium if prescribed by the doctor. Consult the prescriber if you experience symptoms of lithium intoxication such as drowsiness, dizziness, confusion, loose stools, vomiting, muscle weakness, muscle incoordination, shaking of hands and legs, blurred vision, ringing in the ear, excessive thirst, or increased urination. Do not discontinue the medication without consulting a doctor."
+          },
+          {
+            "drug": "Spironolactone",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nTaking spironolactone with Ozotel 40 mg Tablet may increase potassium levels in the blood.\nHow to manage the interaction:\nAlthough there is a possible interaction, Ozotel 40 mg Tablet can be taken with spironolactone if prescribed by the doctor. Consult the prescriber if you experience symptoms of high potassium such as nausea, vomiting, weakness, confusion, tingling of the hands and feet, feelings of heaviness in the legs, a weak pulse, or a slow or irregular heartbeat. Maintain adequate fluid intake during treatment with these medications. Do not discontinue the medications without consulting a doctor."
+          },
+          {
+            "drug": "Amiloride",
+            "severity": "Severe",
+            "text": "How does the drug interact with Ozotel 40 mg Tablet:\nCo-administration of amiloride with Ozotel 40 mg Tablet may increase potassium levels in the blood. (High potassium levels can cause hyperkalemia, which can lead to kidney failure, muscular paralysis, abnormal heart rhythm).\nHow to manage the interaction:\nAlthough there is a possible interaction, amiloride may lead to an interaction but can be taken if prescribed by the doctor. However, consult the doctor if you experience nausea, vomiting, weakness, disorientation, tingling in your hands and feet, feelings of heaviness in your legs, a weak pulse, or a slow or irregular heartbeat. It is important to maintain proper fluid intake while taking these medications. Do not stop using any medications without talking to a doctor."
+          }
+        ]
+      },
+      {
+        "key": "drugFoodInteraction",
+        "title": "Drug-Food Interactions",
+        "text": "Drug-Food Interaction Summary:\nCertain foods and dietary products may affect how OZOTEL 40MG TABLET works or increase the risk of side effects:\n• Potassium-rich foods and salt substitutes: Consuming large amounts of potassium-rich foods (like bananas) or using potassium-based salt substitutes can elevate blood potassium levels to unsafe ranges."
+      },
+      {
+        "key": "drugDiseaseInteraction",
+        "title": "Drug-Diseases Interactions",
+        "text": "Drug-Disease Interaction Summary:\nInform your doctor if you have any of the following medical conditions, as they may affect whether OZOTEL 40MG TABLET is suitable for you or require closer monitoring during treatment:\n• Kidney Disease: OZOTEL 40MG TABLET can affect kidney function, requiring your doctor to monitor your kidneys regularly.\n• Liver Damage: If you have liver impairment, OZOTEL 40MG TABLET may remain in your body longer than expected. Your doctor may recommend a lower starting dose and closer monitoring to reduce the risk of side effects.\n• Dehydration or Low Blood Volume: If you are dehydrated due to severe vomiting, diarrhoea, or heavy use of water pills, taking this medicine can cause an excessive drop in blood pressure."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is the use of OZOTEL 40MG TABLET?",
+        "answer": "OZOTEL 40MG TABLET is used to treat hypertension (high blood pressure) and to reduce the risk of heart attack or stroke in adults."
+      },
+      {
+        "question": "Can I take OZOTEL 40MG TABLET with antidepressants?",
+        "answer": "No, you are not recommended to take OZOTEL 40MG TABLET with antidepressants or barbiturates as it may cause dizziness. However, please consult your doctor before taking OZOTEL 40MG TABLET with any other medicines."
+      },
+      {
+        "question": "How does OZOTEL 40MG TABLET work?",
+        "answer": "OZOTEL 40MG TABLET contains Telmisartan, which works by blocking the action of a hormone called angiotensin II in the body. This hormone causes blood vessels to narrow, leading to high blood pressure. By blocking this action, OZOTEL 40MG TABLET widens and relaxes blood vessels, lowering high blood pressure."
+      },
+      {
+        "question": "Can I take pain killers like ibuprofen with OZOTEL 40MG TABLET?",
+        "answer": "No, you are not recommended to take ibuprofen with OZOTEL 40MG TABLET as co-administration of these two medicines may reduce the effect of OZOTEL 40MG TABLET and increase the risk of impaired kidney function. However, if you experience loss of appetite, sudden weight loss or weight gain, weakness, muscle cramps, vomiting, nausea, decreased or increased urination, irregular heart rhythm and fluid retention, please consult a doctor immediately. If you are supposed to use these medicines together, you should contact your doctor to adjust the dose to be used safely."
+      },
+      {
+        "question": "Should OZOTEL 40MG TABLET be taken in the morning or at night?",
+        "answer": "OZOTEL 40MG TABLET should be taken as advised by the doctor. It is better to take it at the same time daily as it will help you remember to take the medicine."
+      },
+      {
+        "question": "I am overweight and the doctor has prescribed me OZOTEL 40MG TABLET for blood pressure control. I am bothered that OZOTEL 40MG TABLET can increase my weight. Is it true?",
+        "answer": "Do not worry as OZOTEL 40MG TABLET may not cause weight gain. However, consult the doctor if you notice unexplained weight gain as it could be a sign of kidney problems."
+      },
+      {
+        "question": "Does OZOTEL 40MG TABLET affect blood glucose levels in diabetics?",
+        "answer": "OZOTEL 40MG TABLET might lower blood glucose levels. Therefore, inform the doctor if you have diabetes. Regular monitoring of blood sugar levels is advised."
+      },
+      {
+        "question": "Can the use of OZOTEL 40MG TABLET cause hyperkalemia (increased potassium level in blood)?",
+        "answer": "Yes, OZOTEL 40MG TABLET may cause hyperkalemia (high potassium level in blood). The doctor may monitor your potassium levels as needed."
+      },
+      {
+        "question": "Does OZOTEL 40MG TABLET work by causing excessive urination?",
+        "answer": "No, OZOTEL 40MG TABLET does not work by causing excessive urination. It works by relaxing the blood vessels and improving blood flow."
+      },
+      {
+        "question": "Can I take OZOTEL 40MG TABLET with food?",
+        "answer": "OZOTEL 40MG TABLET can be taken with or without food."
+      },
+      {
+        "question": "What are the side effects of OZOTEL 40MG TABLET?",
+        "answer": "Side effects of OZOTEL 40MG TABLET are diarrhoea, sinus infection, back pain, or low blood pressure. Most of these side effects may not require medical attention and resolve over time. However, if the side effects persist, please consult your doctor."
+      },
+      {
+        "question": "Can OZOTEL 40MG TABLET interact with other medications?",
+        "answer": "OZOTEL 40MG TABLET may interact with other medications, particularly NSAIDs (painkillers). Therefore, consult the doctor before taking other medications while on treatment with OZOTEL 40MG TABLET."
+      },
+      {
+        "question": "What should I do if I overdose on OZOTEL 40MG TABLET?",
+        "answer": "Seek immediate medical attention if you overdose on OZOTEL 40MG TABLET. Overdose may cause low blood pressure, dizziness and slow/fast heartbeat."
+      },
+      {
+        "question": "Can I take OZOTEL 40MG TABLET during pregnancy?",
+        "answer": "No, you should not take OZOTEL 40MG TABLET if you are pregnant. This medication can cause serious harm, birth defects, or death to an unborn baby. If you become pregnant or plan to become pregnant while taking this medicine, stop taking it and contact your doctor immediately."
+      },
+      {
+        "question": "How long does it take for OZOTEL 40MG TABLET to work?",
+        "answer": "You may begin to see an initial reduction in blood pressure within 1 to 2 weeks of starting OZOTEL 40MG TABLET. However, the full blood pressure-lowering effect may take 4 to 8 weeks of consistent daily use. Continue taking the medicine exactly as prescribed and attend your follow-up appointments so your doctor can assess your response to treatment."
+      },
+      {
+        "question": "Can I drink alcohol while taking OZOTEL 40MG TABLET?",
+        "answer": "It is best to avoid or strictly limit alcohol while taking OZOTEL 40MG TABLET. Alcohol can increase the blood pressure-lowering effect of this medicine, which may cause severe dizziness, lightheadedness, or fainting. Talk to your doctor or pharmacist about safe alcohol limits."
+      },
+      {
+        "question": "Do I need to avoid any specific foods while on OZOTEL 40MG TABLET?",
+        "answer": "Yes, you should avoid using salt substitutes that contain potassium, as well as taking potassium supplements without medical advice. These can interact with OZOTEL 40MG TABLET and cause potassium levels in your blood to become dangerously high. Talk to your doctor for personalised dietary advice."
+      },
+      {
+        "question": "What should I do if I experience dizziness while taking OZOTEL 40MG TABLET?",
+        "answer": "Dizziness is a common side effect, especially when you first start taking OZOTEL 40MG TABLET or when your dose is increased. Try to rise slowly from a sitting or lying position. If the dizziness is severe, makes you feel faint, or does not improve over time, talk to your doctor."
+      },
+      {
+        "question": "Can I stop taking OZOTEL 40MG TABLET once my blood pressure is normal?",
+        "answer": "No, you should not stop taking OZOTEL 40MG TABLET even if you feel well and your blood pressure readings are normal. High blood pressure often has no symptoms, and stopping this medicine abruptly can cause your blood pressure to rise quickly again. Talk to your doctor before making any changes."
+      },
+      {
+        "question": "Can OZOTEL 40MG TABLET affect my kidney function?",
+        "answer": "Yes, in some cases, OZOTEL 40MG TABLET can affect how your kidneys work, especially if you already have kidney disease or are dehydrated. Your doctor will likely perform routine blood tests to check your kidney function while you are on this medication. Talk to your doctor if you notice changes in your urination."
+      },
+      {
+        "question": "Can I take painkillers like ibuprofen with OZOTEL 40MG TABLET?",
+        "answer": "You should avoid taking nonsteroidal anti-inflammatory drugs (NSAIDs) like ibuprofen or naproxen regularly while taking OZOTEL 40MG TABLET. These painkillers can make your blood pressure medication less effective and increase the risk of kidney damage. Talk to your doctor or pharmacist for safe pain relief alternatives."
+      }
+    ],
+    "substitutes": [
+      {
+        "name": "Telmiride 40 Tablet 10's",
+        "manufacturer": "Unison Pharmaceuticals Pvt Ltd"
+      },
+      {
+        "name": "Aquris Telartan-40 Tablet 10's",
+        "manufacturer": "Auspharma Pvt Ltd"
+      },
+      {
+        "name": "Telmikind-40 Tablet 10's",
+        "manufacturer": "Mankind Pharma Pvt Ltd"
+      },
+      {
+        "name": "Telmikind 40 Tablet 15's",
+        "manufacturer": "Mankind Pharma Pvt Ltd"
+      },
+      {
+        "name": "Telkonol-40 Tablet 10's",
+        "manufacturer": "Knoll Healthcare Pvt Ltd"
+      },
+      {
+        "name": "Telvas 40 Tablet 15's",
+        "manufacturer": "Aristo Pharmaceuticals Pvt Ltd"
+      },
+      {
+        "name": "Tazloc-40 Tablet 15's",
+        "manufacturer": "USV Pvt Ltd"
+      },
+      {
+        "name": "Telma 40 mg Tablet 15's",
+        "manufacturer": "Glenmark Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Telma 40 mg Tablet 30's",
+        "manufacturer": "Glenmark Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Telista 40 Tablet 15's",
+        "manufacturer": "Lupin Ltd"
+      },
+      {
+        "name": "Sartel-40 Tablet 15's",
+        "manufacturer": "Intas Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Telsar 40 Tablet 15's",
+        "manufacturer": "Macleods Pharmaceuticals Ltd"
+      },
+      {
+        "name": "Eritel 40 Tablet 15's",
+        "manufacturer": "Eris Life Sciences Ltd"
+      },
+      {
+        "name": "Telsartan 40 mg Tablet 15's",
+        "manufacturer": "Dr Reddy's Laboratories Ltd"
+      },
+      {
+        "name": "Tellzy 40 Tablet 15's",
+        "manufacturer": "Alembic Pharmaceuticals Ltd"
+      }
+    ],
+    "breadcrumbs": [
+      "ANTI HYPERTENSIVES"
+    ],
+    "error": null,
+    "httpStatus": 200
+  }
+]
