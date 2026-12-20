@@ -14,14 +14,19 @@
  *   Loads apollo/.env if present, otherwise falls back to ../.env. Real environment variables override .env.
  *   Apollo-specific overrides (optional):
  *     APOLLO_TYPES=rx,otc
+ *     APOLLO_CONCURRENCY=4             (defaults to CONCURRENCY / 4)
+ *     APOLLO_DELAY_MS=100              (defaults to DELAY_MS / 100; adaptive backoff raises it on 429)
  *     APOLLO_OTC_CATEGORIES=           (empty = keep all OTC pages in the sitemap folder)
  *     APOLLO_OTC_EXCLUDED_SUBCATEGORIES=
  *     APOLLO_COLLECTION=apollo_medicines
  *     APOLLO_SKIPPED_COLLECTION=apollo_skipped_otc
+ *     RETRY_FAILED=false               (false = skip ALL URLs that already exist in DB, even failed ones)
  *
- * Resumable: a URL already saved without an error is skipped; failed URLs are retried on the next run.
+ * Resumable: any URL already present in MongoDB is skipped/ignored (never overwritten when REFRESH=false).
+ * Also checks MongoDB before each batch so multiple instances sharing one DB skip each other's URLs.
  */
 
+const dns = require("node:dns");
 const fs = require("node:fs");
 const path = require("node:path");
 const readline = require("node:readline/promises");
@@ -37,18 +42,20 @@ else if (fs.existsSync(parentEnvFile)) process.loadEnvFile(parentEnvFile);
 const env = (name, fallback) => (process.env[name] ?? "").trim() || fallback;
 const list = (name, fallback = "") => env(name, fallback).split(",").map((v) => v.trim()).filter(Boolean);
 
-const MONGODB_URI = env("MONGODB_URI");
+const MONGODB_URI = "mongodb+srv://iwellnessai:Z47zIz4FHSm4U5m2@cluster0.gh31p.mongodb.net";
 const DB_NAME = env("DB_NAME", "onemg");
 const COLLECTION = env("APOLLO_COLLECTION", "apollo_medicines");
 const SKIPPED_COLLECTION = env("APOLLO_SKIPPED_COLLECTION", "apollo_skipped_otc");
-const CONCURRENCY = Number(env("CONCURRENCY", "4"));
-const DELAY_MS = Number(env("DELAY_MS", "250"));
+const CONCURRENCY = Number(env("APOLLO_CONCURRENCY") || env("CONCURRENCY", "4"));
+const BASE_DELAY_MS = Number(env("APOLLO_DELAY_MS") || env("DELAY_MS", "100"));
+const MAX_DELAY_MS = 2_500;
 const LIMIT = Number(env("LIMIT", "0")) || Infinity;
 const TYPES = list("APOLLO_TYPES", "rx,otc");
 // Default empty so Apollo categories (different from 1mg's category names) are not accidentally skipped.
 const OTC_CATEGORIES = list("APOLLO_OTC_CATEGORIES", "");
 const OTC_EXCLUDED_SUBCATEGORIES = list("APOLLO_OTC_EXCLUDED_SUBCATEGORIES", "");
 const REFRESH = env("REFRESH", "false") === "true";
+const RETRY_FAILED = env("RETRY_FAILED", "false") === "true";
 const TEST_COUNT = Number(env("TEST_COUNT", "2"));
 const TEST_OUTPUT = path.join(__dirname, "test-output.json");
 
@@ -58,8 +65,9 @@ const STATE_MARKER = '"parsedState":{';
 const PRODUCT_KEY = /^pdp_(.+)_$/;
 
 let SITEMAP_DIR; // set at startup from the first argument, or asked for
-const BATCH_SIZE = 100;
-const MAX_RETRIES = 3;
+const BATCH_SIZE = 50;
+const DB_CHECK_BATCH = 200;
+const MAX_RETRIES = 4;
 
 const HEADERS = {
   "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
@@ -235,13 +243,14 @@ function findApolloProductState(html) {
     if (!("json" in entry) || !entry.json.includes(STATE_MARKER)) continue;
     const state = findPropsWithParsedState(row(id))?.parsedState;
     if (!isPlainObject(state)) continue;
-    const key = Object.keys(state).find((name) => PRODUCT_KEY.test(name) && isPlainObject(resolve(state[name])?.productDetails));
-    if (!key) continue;
-    const pdp = resolve(state[key]);
-    const details = resolve(pdp?.productDetails);
-    if (!isPlainObject(details) || !details.name) continue;
-    const sku = String(details.sku ?? PRODUCT_KEY.exec(key)[1]);
-    return { state, pdp, sku, details, resolve };
+    for (const name of Object.keys(state)) {
+      if (!PRODUCT_KEY.test(name)) continue;
+      const pdp = resolve(state[name]);
+      const details = isPlainObject(pdp?.productDetails) ? resolve(pdp.productDetails) : null;
+      if (!isPlainObject(details) || !details.name) continue;
+      const sku = String(details.sku ?? PRODUCT_KEY.exec(name)[1]);
+      return { state, pdp, sku, details, resolve };
+    }
   }
   throw new Error("Apollo product state (parsedState.pdp_<SKU>_) not found on page");
 }
@@ -581,17 +590,77 @@ function parseMedicine(html, pageUrl) {
 
 /* ----------------------------- fetching ----------------------------- */
 
+// Shared adaptive rate-limit state across all workers so a single 429 doesn't cause
+// every worker to pile on and trigger cascading 90s–180s stalls.
+const rateState = {
+  cooldownUntil: 0,
+  delayMs: BASE_DELAY_MS,
+  okStreak: 0,
+  hits429: 0,
+};
+
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return null;
+  const secs = Number(headerVal);
+  if (Number.isFinite(secs) && secs >= 0) return Math.round(secs * 1000);
+  const dateMs = Date.parse(headerVal);
+  if (Number.isFinite(dateMs)) return Math.max(0, dateMs - Date.now());
+  return null;
+}
+
+async function waitForCooldown() {
+  const wait = rateState.cooldownUntil - Date.now();
+  if (wait > 0) await sleep(wait);
+}
+
+function recordRateLimit(attempt, retryAfterHeader) {
+  rateState.hits429 += 1;
+  rateState.okStreak = 0;
+  // Smoothly slow down to avoid repeatedly hitting Apollo's /medicine/ burst cap.
+  rateState.delayMs = Math.min(MAX_DELAY_MS, Math.max(BASE_DELAY_MS, rateState.delayMs) + 250);
+  const retryAfterMs = parseRetryAfterMs(retryAfterHeader);
+  // Honor Retry-After if Apollo sends it; otherwise use compact backoff (5s → 10s → 20s → 30s).
+  const backoffMs = retryAfterMs !== null
+    ? Math.min(60_000, Math.max(1_000, retryAfterMs))
+    : Math.min(30_000, 5_000 * 2 ** (attempt - 1));
+  const until = Date.now() + backoffMs;
+  if (until > rateState.cooldownUntil) rateState.cooldownUntil = until;
+}
+
+function recordSuccess() {
+  rateState.okStreak += 1;
+  if (rateState.okStreak >= 10 && rateState.delayMs > BASE_DELAY_MS) {
+    rateState.okStreak = 0;
+    rateState.delayMs = Math.max(BASE_DELAY_MS, rateState.delayMs - 25);
+  }
+}
+
 async function fetchHtml(url) {
   for (let attempt = 1; ; attempt += 1) {
+    await waitForCooldown();
     try {
       const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(30_000) });
-      if (res.ok) return { status: res.status, html: await res.text() };
+      if (res.ok) {
+        const html = await res.text();
+        if (html.length < 5_000 && attempt <= MAX_RETRIES) {
+          await sleep(1_500 * attempt);
+          continue;
+        }
+        recordSuccess();
+        return { status: res.status, html };
+      }
       if (res.status === 404 || res.status === 410) return { status: res.status, html: null };
-      if (attempt > MAX_RETRIES || (res.status < 500 && res.status !== 429 && res.status !== 403)) throw new Error(`HTTP ${res.status}`);
-      await sleep((res.status === 429 || res.status === 403 ? 30_000 : 3_000) * attempt);
+      if (attempt > MAX_RETRIES || (res.status < 500 && res.status !== 429 && res.status !== 403)) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      if (res.status === 429 || res.status === 403) {
+        recordRateLimit(attempt, res.headers.get("retry-after"));
+      } else {
+        await sleep(2_000 * attempt);
+      }
     } catch (err) {
       if (attempt > MAX_RETRIES || /^HTTP/.test(err.message)) throw err;
-      await sleep(2_000 * attempt);
+      await sleep(1_500 * attempt);
     }
   }
 }
@@ -634,7 +703,7 @@ async function runTest() {
     }
     console.log(`  ${doc.error ? "FAILED" : "ok"}  ${doc.name ?? url}${doc.error ? ` (${doc.error})` : ""}`);
     results.push(doc);
-    if (DELAY_MS) await sleep(DELAY_MS);
+    if (BASE_DELAY_MS) await sleep(BASE_DELAY_MS);
   }
   fs.writeFileSync(TEST_OUTPUT, JSON.stringify(results, null, 2));
   console.log(`Saved ${results.length} medicines to ${TEST_OUTPUT}`);
@@ -645,6 +714,13 @@ async function main() {
     console.error("MONGODB_URI is not set: add it to apollo/.env or ../.env.");
     process.exit(1);
   }
+  if (MONGODB_URI.startsWith("mongodb+srv://")) {
+    try {
+      dns.setServers(["8.8.8.8", "1.1.1.1"]);
+    } catch {
+      // keep system DNS if custom servers cannot be set
+    }
+  }
   const sitemap = readSitemapUrls();
   const client = new MongoClient(MONGODB_URI);
   await client.connect();
@@ -653,12 +729,15 @@ async function main() {
   await col.createIndex({ skuId: 1 });
   await col.createIndex({ name: 1 });
   const skippedCol = db.collection(SKIPPED_COLLECTION);
-  console.log(`MongoDB: ${db.databaseName}.${COLLECTION} (OTC filter: ${OTC_CATEGORIES.length ? OTC_CATEGORIES.join(", ") : "ALL"})`);
+  console.log(`MongoDB: ${db.databaseName}.${COLLECTION} (OTC filter: ${OTC_CATEGORIES.length ? OTC_CATEGORIES.join(", ") : "ALL"}, concurrency=${CONCURRENCY}, delay=${BASE_DELAY_MS}ms, retryFailed=${RETRY_FAILED})`);
 
   const done = new Set();
   let skippedBefore = 0;
   if (!REFRESH) {
-    for await (const doc of col.find({ error: null }, { projection: { _id: 1 } })) done.add(doc._id);
+    // Default: skip EVERY URL that already exists in DB (ignore duplicates & already-recorded rows).
+    // Set RETRY_FAILED=true to only skip rows with error: null.
+    const existingFilter = RETRY_FAILED ? { error: null } : {};
+    for await (const doc of col.find(existingFilter, { projection: { _id: 1 } })) done.add(doc._id);
     for await (const doc of skippedCol.find({}, { projection: { category: 1 } })) {
       if (isMedicine({ type: "otc", category: doc.category })) continue;
       done.add(doc._id);
@@ -666,11 +745,11 @@ async function main() {
     }
   }
   const queue = [...sitemap.keys()].filter((u) => !done.has(u)).slice(0, LIMIT);
-  console.log(`Already saved: ${done.size - skippedBefore}, already skipped (non-medicine OTC): ${skippedBefore}, to scrape now: ${queue.length}`);
+  console.log(`Already in DB: ${done.size - skippedBefore}, already skipped (non-medicine OTC): ${skippedBefore}, to scrape now: ${queue.length}`);
   done.clear();
 
   const buffers = new Map([[col, []], [skippedCol, []]]);
-  const stats = { ok: 0, skipped: 0, failed: 0, gone: 0 };
+  const stats = { ok: 0, skipped: 0, existing: 0, failed: 0, gone: 0 };
   const startedAt = Date.now();
   const total = queue.length;
 
@@ -682,15 +761,19 @@ async function main() {
   };
   const save = async (target, url, fields) => {
     const batch = buffers.get(target);
-    batch.push({ updateOne: { filter: { _id: url }, update: { $set: { url, scrapedAt: new Date(), ...fields } }, upsert: true } });
+    const payload = { url, scrapedAt: new Date(), ...fields };
+    // Never overwrite already-existing records when REFRESH=false and RETRY_FAILED=false.
+    const update = (!REFRESH && !RETRY_FAILED) ? { $setOnInsert: payload } : { $set: payload };
+    batch.push({ updateOne: { filter: { _id: url }, update, upsert: true } });
     if (batch.length >= BATCH_SIZE) await flush(target);
   };
 
   const progress = setInterval(() => {
-    const n = stats.ok + stats.skipped + stats.failed + stats.gone;
-    const rate = n / ((Date.now() - startedAt) / 1000);
+    const n = stats.ok + stats.skipped + stats.existing + stats.failed + stats.gone;
+    const elapsedSec = Math.max(0.001, (Date.now() - startedAt) / 1000);
+    const rate = n / elapsedSec;
     const eta = rate > 0 ? ((total - n) / rate / 3600).toFixed(1) : "?";
-    console.log(`[${n}/${total}] saved=${stats.ok} skipped=${stats.skipped} failed=${stats.failed} gone=${stats.gone} | ${rate.toFixed(1)}/s | ETA ${eta}h`);
+    console.log(`[${n}/${total}] saved=${stats.ok} existing=${stats.existing} skipped=${stats.skipped} failed=${stats.failed} gone=${stats.gone} 429s=${rateState.hits429} delay=${rateState.delayMs}ms | ${rate.toFixed(1)}/s | ETA ${eta}h`);
   }, 15_000);
 
   let stopping = false;
@@ -700,10 +783,45 @@ async function main() {
     console.log("\nStopping after in-flight requests (Ctrl+C again to force)...");
   });
 
-  let next = 0;
+  // Live batch loader: re-checks MongoDB before dispensing each chunk so parallel machines
+  // sharing this DB skip URLs inserted by another instance after startup.
+  let cursor = 0;
+  let ready = [];
+  let refillPromise = null;
+  const nextUrl = async () => {
+    while (!stopping) {
+      if (ready.length > 0) return ready.shift();
+      if (cursor >= queue.length) return null;
+      if (!refillPromise) {
+        refillPromise = (async () => {
+          const chunk = queue.slice(cursor, cursor + DB_CHECK_BATCH);
+          cursor += chunk.length;
+          if (!REFRESH && chunk.length > 0) {
+            const filter = RETRY_FAILED
+              ? { _id: { $in: chunk }, error: null }
+              : { _id: { $in: chunk } };
+            const found = await col.find(filter, { projection: { _id: 1 } }).toArray();
+            const exists = new Set(found.map((d) => d._id));
+            if (exists.size > 0) {
+              stats.existing += exists.size;
+              ready.push(...chunk.filter((u) => !exists.has(u)));
+              return;
+            }
+          }
+          ready.push(...chunk);
+        })().finally(() => {
+          refillPromise = null;
+        });
+      }
+      await refillPromise;
+    }
+    return null;
+  };
+
   const worker = async () => {
-    while (!stopping && next < queue.length) {
-      const url = queue[next++];
+    while (!stopping) {
+      const url = await nextUrl();
+      if (!url) break;
       try {
         const { status, html } = await fetchHtml(url);
         if (!html) {
@@ -723,7 +841,7 @@ async function main() {
         stats.failed += 1;
         await save(col, url, { lastmod: sitemap.get(url), error: err.message });
       } finally {
-        if (DELAY_MS) await sleep(DELAY_MS);
+        if (rateState.delayMs > 0) await sleep(rateState.delayMs);
       }
     }
   };
@@ -733,7 +851,7 @@ async function main() {
   await flush(col);
   await flush(skippedCol);
   await client.close();
-  console.log(`Done. saved=${stats.ok} skipped=${stats.skipped} failed=${stats.failed} gone=${stats.gone} in ${((Date.now() - startedAt) / 60000).toFixed(1)} min`);
+  console.log(`Done. saved=${stats.ok} existing=${stats.existing} skipped=${stats.skipped} failed=${stats.failed} gone=${stats.gone} 429s=${rateState.hits429} in ${((Date.now() - startedAt) / 60000).toFixed(1)} min`);
 }
 
 /** Sitemaps folder from the first non-flag argument; asks for it when none is given. */
