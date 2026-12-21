@@ -42,7 +42,7 @@ else if (fs.existsSync(parentEnvFile)) process.loadEnvFile(parentEnvFile);
 const env = (name, fallback) => (process.env[name] ?? "").trim() || fallback;
 const list = (name, fallback = "") => env(name, fallback).split(",").map((v) => v.trim()).filter(Boolean);
 
-const MONGODB_URI = "mongodb+srv://iwellnessai:Z47zIz4FHSm4U5m2@cluster0.gh31p.mongodb.net";
+const MONGODB_URI = env("MONGODB_URI");
 const DB_NAME = env("DB_NAME", "onemg");
 const COLLECTION = env("APOLLO_COLLECTION", "apollo_medicines");
 const SKIPPED_COLLECTION = env("APOLLO_SKIPPED_COLLECTION", "apollo_skipped_otc");

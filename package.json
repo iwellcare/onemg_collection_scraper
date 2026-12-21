@@ -6,7 +6,7 @@
   "scripts": {
     "test": "node index.js --test",
     "download:sitemaps": "node ./download-sitemaps.js",
-    "start": "node index.js"
+    "start": "cd apollo && node index.js"
   },
   "keywords": [],
   "type": "commonjs",
