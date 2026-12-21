@@ -157,3 +157,4 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 /sitemaps/
+apollo/sitemaps/onemg_scraper.apollo_medicines.json
